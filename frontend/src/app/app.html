@@ -1,0 +1,78 @@
+<main>
+  <header>
+    <h1>California House Price Predictor</h1>
+    <p>Describe a neighbourhood (a census block group). The price comes from the model we trained ourselves — no AI chatbot involved.</p>
+  </header>
+
+  <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <fieldset>
+      <legend>Location</legend>
+      <label>Longitude <small>(-125 to -114)</small>
+        <input type="number" step="0.01" formControlName="longitude" placeholder="-118.3" />
+        @if (invalid('longitude')) { <span class="err">Between -125 and -114 (California)</span> }
+      </label>
+      <label>Latitude <small>(32 to 42.5)</small>
+        <input type="number" step="0.01" formControlName="latitude" placeholder="34.1" />
+        @if (invalid('latitude')) { <span class="err">Between 32 and 42.5 (California)</span> }
+      </label>
+      <label>Ocean proximity
+        <select formControlName="ocean_proximity">
+          @for (value of oceanValues; track value) { <option [value]="value">{{ value }}</option> }
+        </select>
+      </label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Neighbourhood</legend>
+      <label>Median house age (years)
+        <input type="number" formControlName="housing_median_age" placeholder="30" />
+        @if (invalid('housing_median_age')) { <span class="err">Between 1 and 60</span> }
+      </label>
+      <label>Median household income ($)
+        <input type="number" step="1000" formControlName="income_dollars" placeholder="60000" />
+        @if (invalid('income_dollars')) { <span class="err">Between $5,000 and $150,000</span> }
+      </label>
+      <label>Total rooms
+        <input type="number" formControlName="total_rooms" placeholder="2500" />
+        @if (invalid('total_rooms')) { <span class="err">Between 1 and 40,000</span> }
+      </label>
+      <label>Total bedrooms <small>(optional)</small>
+        <input type="number" formControlName="total_bedrooms" placeholder="500" />
+        @if (invalid('total_bedrooms')) { <span class="err">Between 1 and 7,000</span> }
+      </label>
+      <label>Population
+        <input type="number" formControlName="population" placeholder="1200" />
+        @if (invalid('population')) { <span class="err">Between 1 and 36,000</span> }
+      </label>
+      <label>Households
+        <input type="number" formControlName="households" placeholder="450" />
+        @if (invalid('households')) { <span class="err">Between 1 and 6,500</span> }
+      </label>
+    </fieldset>
+
+    @if (form.hasError('bedroomsTooMany')) { <p class="err">Bedrooms cannot exceed total rooms.</p> }
+    @if (form.hasError('householdsTooMany')) { <p class="err">Households cannot exceed population.</p> }
+
+    <div class="actions">
+      <button type="button" class="secondary" (click)="fillExample()">Fill example</button>
+      <button type="submit" [disabled]="loading()">{{ loading() ? 'Predicting…' : 'Predict price' }}</button>
+    </div>
+  </form>
+
+  @if (result(); as r) {
+    <section class="result" aria-live="polite">
+      <h2>Predicted median house value</h2>
+      <p class="price">{{ r.predicted_price | currency: 'USD' : 'symbol' : '1.0-0' }}</p>
+      <p class="range">
+        Typically within ±{{ r.typical_error | currency: 'USD' : 'symbol' : '1.0-0' }}
+        ({{ (r.predicted_price - r.typical_error > 0 ? r.predicted_price - r.typical_error : 0) | currency: 'USD' : 'symbol' : '1.0-0' }}
+        – {{ r.predicted_price + r.typical_error | currency: 'USD' : 'symbol' : '1.0-0' }})
+      </p>
+      @if (r.warning) { <p class="warning">⚠️ {{ r.warning }}</p> }
+    </section>
+  }
+
+  @if (error()) { <p class="err server">{{ error() }}</p> }
+
+  <footer>Model: degree-2 polynomial + Ridge, trained on 1990 California census data. Test RMSE ≈ $59.8k, R² 0.725.</footer>
+</main>

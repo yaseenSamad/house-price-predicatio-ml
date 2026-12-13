@@ -1,0 +1,8 @@
+# Runtime dependencies for the API.
+# scikit-learn is pinned: a saved model must be loaded with the same version that created it.
+fastapi==0.168.0
+uvicorn==0.56.0
+scikit-learn==1.10.0
+pandas==3.1.2
+numpy==2.5.5
+joblib==1.6.0

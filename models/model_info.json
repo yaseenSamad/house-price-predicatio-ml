@@ -1,0 +1,27 @@
+{
+  "model": "degree-2 polynomial features + Ridge(alpha=1)",
+  "input_columns": [
+    "longitude",
+    "latitude",
+    "housing_median_age",
+    "total_rooms",
+    "total_bedrooms",
+    "population",
+    "households",
+    "median_income",
+    "ocean_proximity"
+  ],
+  "ocean_proximity_values": [
+    "<1H OCEAN",
+    "INLAND",
+    "ISLAND",
+    "NEAR BAY",
+    "NEAR OCEAN"
+  ],
+  "trained_on_rows": 16512,
+  "test_rmse": 59758,
+  "test_mae": 42127,
+  "test_r2": 0.725,
+  "cv_rmse": 59650,
+  "note": "Training prices are capped at $500,001; predictions near or above $500k are less reliable."
+}

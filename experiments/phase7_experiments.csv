@@ -1,0 +1,9 @@
+experiment,what changed,CV RMSE ($),± ($)
+E0 baseline,8 numeric features (Phase 6),69576,1177.0
+E1 + ocean,one-hot ocean_proximity,68668,1253.0
+E2 + ratios,add 3 ratio features,67875,1536.0
+E3 + log,log of 7 skewed features,66576,1373.0
+E4 + poly2,degree-2 polynomial features (152 columns),59669,538.0
+E5 poly2 + Ridge(1),"degree 2, scaled, Ridge alpha=1",59650,537.0
+E6 poly3 + Ridge(1000),"degree 3, scaled, Ridge alpha=1000",61737,4345.0
+E7 drop capped (rejected),train without 793 capped rows; scored on all rows,60778,

@@ -1,0 +1,12 @@
+# Phases 1-5: data + from-scratch model
+numpy
+pandas
+matplotlib
+jupyterlab
+# Phase 6: comparison library (more, e.g. fastapi, are added in later phases)
+scikit-learn
+# Phase 8: API + tests (pinned runtime versions live in backend/requirements.txt)
+fastapi
+uvicorn
+pytest
+httpx

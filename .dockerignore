@@ -1,0 +1,9 @@
+# Only backend/, src/ and models/ are needed by the backend image.
+.venv
+data
+notebooks
+experiments
+frontend
+**/__pycache__
+**/.pytest_cache
+.DS_Store
